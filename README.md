@@ -31,8 +31,8 @@ pip install -r requirements.txt
 
 3. **Prepare your data**
    - Place your images in the `./images` folder
-   - Generate embeddings
-   - 
+   - Generate embeddings by running `generate_embeddings.py`
+   -
 4. **Run the app**
 ```bash
 streamlit run streamlit_app_with_clustering.py
@@ -84,13 +84,6 @@ This project uses **CLIP (Contrastive Language-Image Pre-training)**:
 
 MIT License - feel free to use for research and commercial purposes
 
-## Acknowledgments
-
-- **OpenAI CLIP**: Vision-language model
-- **LAION**: Large-scale model training
-- **Streamlit**: Interactive web framework
-- **UMAP**: Dimensionality reduction
-- **HDBSCAN**: Density-based clustering
 
 ## Contact
 
