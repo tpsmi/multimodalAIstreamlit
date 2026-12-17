@@ -22,15 +22,19 @@ STREAMLIT_PID=$!
 # Give Streamlit a moment to start
 sleep 3
 
-# Start ngrok tunnel
-echo "Starting ngrok tunnel to documerica.ngrok.app..."
-ngrok http --url=documerica.ngrok.app "$STREAMLIT_PORT" &
+# Start ngrok tunnel (free tier - random URL assigned)
+echo "Starting ngrok tunnel..."
+ngrok http "$STREAMLIT_PORT" &
 NGROK_PID=$!
+
+# Wait for ngrok to assign a URL
+sleep 3
+NGROK_URL=$(curl -s http://localhost:4040/api/tunnels 2>/dev/null | python3 -c "import sys,json; t=json.load(sys.stdin)['tunnels']; print(t[0]['public_url'] if t else 'unknown')" 2>/dev/null || echo "Check http://localhost:4040")
 
 echo ""
 echo "Services started:"
 echo "  - Streamlit PID: $STREAMLIT_PID (http://localhost:$STREAMLIT_PORT)"
-echo "  - ngrok PID: $NGROK_PID (https://documerica.ngrok.app)"
+echo "  - ngrok PID: $NGROK_PID ($NGROK_URL)"
 echo ""
 echo "Press Ctrl+C to stop all services"
 
