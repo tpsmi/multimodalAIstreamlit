@@ -1,3 +1,4 @@
 embeddings_clip.pt
 embeddings_siglip.pt
 images/
+__pycache__/
